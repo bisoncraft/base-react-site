@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    // Target modern JS features (e.g., async/await, modern syntax)
+    "target": "es2020",
+    // Use module format appropriate for Webpack
+    "module": "esnext",
+    // Defines how TypeScript finds modules; "node" is standard for Node.js projects
+    "moduleResolution": "node",
+    // Enable all strict type-checking options for robust code quality
+    "strict": true,
+    // Enable support for React's modern JSX transform, eliminating manual 'import React'
+    "jsx": "react-jsx",
+    // Output directory for the bundled code (Webpack uses this implicitly)
+    "outDir": "./dist",
+    // Base directory for module resolution
+    "baseUrl": "./",
+    // Prevent the compiler from attempting to compile JS files
+    "allowJs": false,
+    // Ensures developers clean up unused variables and parameters
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    // Skips type checking of declaration files (faster compilation)
+    "skipLibCheck": true,
+    // Allows default imports from modules with no default export (for compatibility)
+    "esModuleInterop": true,
+    // Enforces consistent file naming for imports
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"]
+  },
+  "include": [
+    // Include all TypeScript and TSX files inside the src directory
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  "exclude": [
+    // Exclude these directories from compilation
+    "node_modules",
+    "dist"
+  ]
+}

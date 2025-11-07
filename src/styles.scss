@@ -1,0 +1,140 @@
+@use "sass:color";
+
+// Define some global variables
+$primary-color: #3b82f6; // Blue 500
+$secondary-color: #10b981; // Emerald 500
+$background-color: #f3f4f6; // Gray 100
+$text-color: #333;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: $background-color;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to the top */
+  min-height: 100vh;
+  padding-top: 50px; /* Space from the top */
+}
+
+.container {
+  padding: 0; /* Remove container padding as header handles it */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* More prominent shadow */
+  text-align: center;
+  max-width: 700px; /* Slightly wider */
+  width: 95%;
+  overflow: hidden; /* Ensures header corners are inside */
+}
+
+.nav-bar {
+  background-color: $primary-color;
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    color: white;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  nav {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+.nav-link {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  border-radius: 6px;
+
+  &:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  &.active {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+  }
+}
+
+main {
+    padding: 0 2rem 2rem 2rem;
+    text-align: left;
+}
+
+.page-content {
+  h2 {
+    color: $text-color;
+    font-size: 1.75rem;
+    margin-top: 0;
+    border-bottom: 2px solid $background-color;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    color: #4b5563;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+    li {
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+        color: #6b7280;
+        &::before {
+            content: "✓";
+            color: $secondary-color;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+    }
+  }
+}
+
+.nav-button {
+  display: inline-block;
+  background-color: $secondary-color;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: color.adjust($secondary-color, $lightness: -10%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Cleanup for original box styling - no longer needed */
+.box { display: none; }
